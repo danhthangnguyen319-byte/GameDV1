@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -456,4 +455,560 @@ const COUP_SVGS = [
     <!-- Mũ miện Hoàng Đế -->
     <rect x="118" y="56" width="64" height="10" rx="2" fill="#1e293b" stroke="#fef08a" stroke-width="2"/>
     <circle cx="150" cy="52" r="5" fill="#dc2626" stroke="#fef08a" stroke-width="1.5"/>
-    <path d="M126 66v10M136 66v10M164 66v10M174 66v10" stroke="#fef08a" stroke-width="1.
+    <path d="M126 66v10M136 66v10M164 66v10M174 66v10" stroke="#fef08a" stroke-width="1.5"/>
+    <!-- Gương mặt uy nghiêm rạng rỡ -->
+    <path d="M136 80l10-3M164 80l-10-3" stroke="#3b2312" stroke-width="2.5"/>
+    <circle cx="141" cy="86" r="3" fill="#111"/>
+    <circle cx="159" cy="86" r="3" fill="#111"/>
+    <path d="M142 98q8 7 16 0" fill="none" stroke="#991b1b" stroke-width="2.5"/>
+    <!-- Bá quan văn võ hai bên tung hô -->
+    <circle cx="42" cy="142" r="14" fill="#eab684"/><path d="M18 200q0-38 24-38t24 38z" fill="#b91c1c"/>
+    <circle cx="258" cy="142" r="14" fill="#eab684"/><path d="M234 200q0-38 24-38t24 38z" fill="#1d4ed8"/>
+  </svg>`
+];
+
+/* ---- Dữ liệu 5 bước Hành Trình Đoạt Ngôi ---- */
+// Cấu trúc: [svgIndex, tiêu đề nhân vật/bối cảnh, nội dung, nhãn Trái, kết quả Trái, nhãn Phải, kết quả Phải, gợi ý]
+// Kết quả: { ok: boolean, bonus: [tiền, lòng dân, an ninh, kinh tế], failReason?: string }
+const COUP_STEPS = [
+  [
+    0,
+    "Quán Trà Tối Kinh Thành",
+    "Đêm khuya thanh vắng, nhóm chí sĩ bất mãn với thuế khóa hà khắc của hôn quân đang tụ họp. Họ dè chừng nhìn bạn: “Ngươi là kẻ đọc sách hiện đại, lấy gì để bọn ta tin mà theo?”",
+    "Phân tích thời cuộc, hứa giảm thuế cứu dân",
+    { ok: true, bonus: [0, 5, 0, 3] },
+    "Khoe khoang võ nghệ, dọa nạt ép buộc",
+    { ok: false, failReason: "Các chí sĩ khinh ghét kẻ cậy vũ lực giống hệt hôn quân nên bỏ đi hết, còn báo quan bắt giữ bạn!" },
+    "Thu phục nhân tâm luôn bắt đầu từ việc thấu hiểu nỗi đau và lợi ích thiết thực của người dân."
+  ],
+  [
+    1,
+    "Mật Thất Hội Kín Phản Kháng",
+    "Bản đồ hoàng cung đã trải rộng trên bàn gỗ. Hai vị tướng bất mãn đề nghị hành động ngay đêm nay, nhưng lính tuần tra ngoài cổng thành vẫn còn rất đông.",
+    "Vẽ đường rút lui & mua chuộc lính gác cổng",
+    { ok: true, bonus: [-30, 0, 5, 0] },
+    "Xông thẳng cổng chính đánh úp lúc chạng vạng",
+    { ok: false, failReason: "Lực lượng còn mỏng mà đánh trực diện lúc trời sáng, nghĩa quân lọt vào ổ mai phục của cấm quân!" },
+    "Binh pháp dạy: Biết người biết ta, chuẩn bị hậu cần và nội ứng kỹ càng trước khi xuất kích."
+  ],
+  [
+    2,
+    "Đại Điện Trước Mặt Hôn Quân",
+    "Hôn quân nghi ngờ có biến nên bất ngờ triệu kiến bạn vào cung, ánh mắt sắc lạnh dò hỏi: “Gần đây kinh thành xôn xao lời đồn phản nghịch, khanh nghĩ sao?”",
+    "Giả vờ khờ khạo, dâng kế ăn chơi đánh lạc hướng",
+    { ok: true, bonus: [0, 0, 4, 0] },
+    "Đứng thẳng lưng mắng thẳng mặt hôn quân vô đạo",
+    { ok: false, failReason: "Chưa nắm binh quyền trong tay mà đã lộ bài, hôn quân lập tức hô võ sĩ lôi bạn ra chém đầu!" },
+    "Kế 'Ẩn nhẫn chờ thời': Khi thế yếu, sự khôn khéo che giấu ý đồ giúp bảo toàn tính mạng chờ giờ G."
+  ],
+  [
+    3,
+    "Đêm Hành Động - Tẩm Cung",
+    "Canh ba điểm trống, nội ứng đã mở cửa ngách tẩm cung. Hôn quân đang say khướt bên tiệc rượu, bên ngoài chỉ còn vài tên thị vệ thân tín.",
+    "Khống chế hôn quân, buộc viết chiếu thoái vị",
+    { ok: true, bonus: [20, 4, 4, 0] },
+    "Phóng hỏa đốt luôn cung điện để tạo thanh thế",
+    { ok: false, failReason: "Lửa cháy ngút trời báo động toàn bộ cấm quân kinh thành kéo tới bao vây, kế hoạch đổ bể!" },
+    "Giữ nguyên vẹn cung điện và danh chính ngôn thuận giúp ổn định triều chính ngay sau khi đoạt ngôi."
+  ],
+  [
+    4,
+    "Điện Thái Hòa - Đăng Cơ Lên Ngôi",
+    "Hôn quân đã bị phế truất, bá quan văn võ quỳ rạp tung hô vạn tuế! Bạn chính thức khoác lên mình hoàng bào, mở ra kỷ nguyên cải cách Đại Việt!",
+    "Ban chiếu xá thuế nhẹ, ổn định lòng dân",
+    { ok: true, bonus: [0, 5, 2, 2] },
+    "Tịch thu tài sản tham quan làm vốn khởi nghiệp",
+    { ok: true, bonus: [50, 2, 0, 2] },
+    "Chúc mừng Tân Vương! Cả hai quyết sách đầu triều đều mang lại nền tảng thuận lợi để bước vào Ngày 1 trị vì."
+  ]
+];
+
+/* ---- Đồ họa SVG cho Giai đoạn Trị Vì ---- */
+const PR={
+  c:'<circle cx="52" cy="160" r="22" fill="#e0a800" stroke="#7a4a00" stroke-width="3"/><rect x="44" y="152" width="16" height="16" fill="#fbf1d3" stroke="#7a4a00" stroke-width="2"/>',
+  v:'<g fill="#e0a800" stroke="#7a4a00" stroke-width="2"><ellipse cx="40" cy="176" rx="28" ry="9"/><ellipse cx="64" cy="164" rx="24" ry="8"/><ellipse cx="38" cy="162" rx="20" ry="7"/></g>',
+  l:'<g stroke="#a87a10" stroke-width="3" fill="none"><path d="M20 190q5-45 0-70M34 190q5-50 0-74M48 190q5-40 0-66M62 190q5-46 0-72"/></g><g fill="#d9a521"><ellipse cx="20" cy="122" rx="4" ry="8"/><ellipse cx="34" cy="118" rx="4" ry="8"/><ellipse cx="48" cy="126" rx="4" ry="8"/><ellipse cx="62" cy="120" rx="4" ry="8"/></g>',
+  n:'<path d="M0 168q15-12 30 0t30 0 30 0 30 0V200H0z" fill="#3b7ea1"/><path d="M0 182q15-10 30 0t30 0 30 0" fill="none" stroke="#bfe3f2" stroke-width="2"/>',
+  t:'<path d="M14 166h74l-14 18H28z" fill="#7a4a1a"/><path d="M50 166V118l32 42z" fill="#f6e7b4" stroke="#7a4a1a" stroke-width="2"/>',
+  d:'<path d="M50 104v12" stroke="#7a4a00" stroke-width="3"/><ellipse cx="50" cy="140" rx="22" ry="26" fill="#c8102e" stroke="#e0a800" stroke-width="3"/><path d="M50 116v50" stroke="#e0a800" stroke-width="2"/><path d="M42 168v14M50 168v18M58 168v14" stroke="#e0a800" stroke-width="2"/>',
+  s:'<rect x="18" y="140" width="66" height="38" rx="3" fill="#f6e7b4" stroke="#7a4a00" stroke-width="3"/><path d="M28 152h46M28 162h38" stroke="#7a4a00" stroke-width="3"/>'
+};
+const BLX='<path d="M108 200q0-54 77-54t77 54z" fill="#7a4a1a"/><path d="M185 148v52" stroke="#c9962b" stroke-width="3"/><circle cx="185" cy="104" r="34" fill="#f1bf92"/><path d="M149 84q2-44 36-44t36 44z" fill="#14213d"/><path d="M148 86h74" stroke="#c9962b" stroke-width="6"/><path d="M165 92l14-6M191 88l15 5" stroke="#222" stroke-width="3.5" fill="none"/><circle cx="174" cy="102" r="4"/><circle cx="198" cy="101" r="4"/><circle cx="176" cy="101" r="1.5" fill="#fff"/><circle cx="200" cy="100" r="1.5" fill="#fff"/><path d="M168 116q18 22 36-2z" fill="#fff" stroke="#7a2d1b" stroke-width="2.5"/><circle cx="162" cy="116" r="6" fill="#e8806a" opacity=".6"/><circle cx="208" cy="114" r="6" fill="#e8806a" opacity=".6"/>';
+const CH={
+  qu:['#b3202a','<path d="M157 80q28-28 56 0v8h-56z" fill="#1d1d1d"/><path d="M157 84h-44M213 84h44" stroke="#1d1d1d" stroke-width="7"/>',''],
+  tu:['#6b7280','<path d="M151 92q0-42 34-42t34 42z" fill="#9aa0aa" stroke="#444" stroke-width="3"/><path d="M185 38v14" stroke="#c8102e" stroke-width="6"/>','<path d="M168 119h34" stroke="#333" stroke-width="3"/>'],
+  dn:['#7b5e3b','<path d="M120 92l65-48 65 48z" fill="#e9d18a" stroke="#8a6a20" stroke-width="3"/>',''],
+  gi:['#2b2b3a','<path d="M157 80q28-28 56 0v8h-56z" fill="#111"/>','<path d="M168 117q9-7 17 0 8-7 17 0" fill="none" stroke="#111" stroke-width="3"/>'],
+  lo:['#4f6b4a','<path d="M126 92l59-44 59 44z" fill="#e9d18a" stroke="#8a6a20" stroke-width="3"/>','<path d="M163 118q22 44 44 0z" fill="#f2f2f2" stroke="#999"/>'],
+  su:['#1f4e79','<rect x="167" y="40" width="36" height="42" rx="6" fill="#222"/><path d="M155 82h60" stroke="#c9962b" stroke-width="6"/>','<path d="M170 118q-10 22-24 28M200 118q10 22 24 28" fill="none" stroke="#222" stroke-width="3"/>']
+};
+const art=k=>{
+  const[c,p]=k.split(':');
+  let s=BLX;
+  if(c!='bl'){
+    const[r,h,x]=CH[c];
+    s=`<path d="M112 200q0-52 73-52t73 52z" fill="${r}"/><circle cx="185" cy="104" r="34" fill="#f3c9a0"/>${h}<circle cx="173" cy="102" r="3.5"/><circle cx="197" cy="102" r="3.5"/><path d="M175 120q10 8 20 0" fill="none" stroke="#7a2d1b" stroke-width="3"/>${x}`;
+  }
+  return`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc8f"/><stop offset="1" stop-color="#e9a95f"/></linearGradient></defs><rect width="300" height="200" fill="url(#g)"/><circle cx="250" cy="40" r="22" fill="#c8102e" opacity=".8"/>${PR[p]||''}${s}</svg>`;
+};
+
+/* ---- Bộ thẻ Bảo Long (Tin) & Các tình huống gốc ---- */
+const B=[
+  ["bl:c","Bảo Long (Tin)","Muôn tâu, thần là Tin, bán nước mía ngoài chợ! Hoàng thành vắng như chùa Bà Đanh. Mở phố đi bộ quanh đây, khách đổ về, thần bán nước mía cho!","Mở phố đi bộ quanh hoàng thành",[-30,8,0,10],"Để hoàng thành yên tĩnh",[0,-5,3,-4],"Kích cầu: tiền nhà nước chi ra thành thu nhập của dân, rồi quay lại thành thuế."],
+  ["bl:l","Bảo Long (Tin)","Bệ hạ ơi, nông sản ế chất đống! Mở hội chợ “Gạo ngon cứu nông dân”, thần làm MC, bán cả vé vào cổng!","Mở hội chợ nông sản",[-25,6,0,12],"Để nông dân tự bán",[0,-4,0,-6],"Hội chợ nối người bán với người mua, giảm tồn kho, tăng thu nhập nông dân."],
+  ["bl:t","Bảo Long (Tin)","Thần có kế: tổ chức hội thao đua thuyền, đô vật, kéo co! Dân mải vui, giặc cỏ cũng quên đi quấy phá.","Tổ chức hội thao toàn dân",[-35,10,6,4],"Cấm hội hè, tiết kiệm",[5,-6,-4,0],"Sự kiện lớn kích thích chi tiêu, nhưng ngân sách phải gánh chi phí."],
+  ["bl:d","Bảo Long (Tin)","Cho thần mở “Đêm đèn lồng Hoàng Thành” bán vé khách bốn phương, vua nằm không cũng thu thuế!","Mở đêm hội đèn lồng bán vé",[25,8,-4,6],"Giữ cung cấm yên tĩnh",[0,-3,5,0],"Du lịch là xuất khẩu tại chỗ: khách chi tiền ở nước ta, nhà nước thu thuế."],
+  ["bl:s","Bảo Long (Tin)","Kho thóc làng bên mục hết, thương lái ép giá dân! Xin lập chợ phiên đổi hàng giữa các làng, bỏ khâu trung gian.","Lập chợ phiên các làng",[-20,7,3,10],"Mặc thương lái",[10,-8,0,-6],"Chợ gần dân giảm chi phí vận chuyển và bớt tầng trung gian ép giá."]
+];
+
+const O=[
+  ["qu:v","Thái giám Lý","Kho báu riêng của hôn quân vừa tìm thấy dưới đáy ao sen! Tham quan còn giấu vàng ở nhà. Thu hết chứ ạ?","Tịch thu kho vàng tham quan",[100,4,-8,0],"Tha, chỉ thu một nửa",[40,0,4,0],"Thu hồi tài sản bất chính vừa bổ sung ngân sách vừa răn đe tham nhũng."],
+  ["tu:c","Lão tướng cũ","Hôn quân đã đổ, ta còn 3.000 quân xin quy thuận. Bệ hạ nhận hay không?","Thu nhận làm tướng",[-10,-2,10,0],"Cách chức, giải ngũ",[10,4,-8,0],"Thu nạp người cũ giúp ổn định nhanh nhưng phải đề phòng phản trắc."],
+  ["qu:d","Quan nội cung","Ba nghìn cung nữ của hôn quân vẫn đợi lệnh, mỗi ngày ăn hết cả gánh gạo ạ!","Cho về quê, cấp lộ phí",[10,6,0,4],"Giữ lại hầu hạ",[-20,-8,0,0],"Cắt chi tiêu xa xỉ của hoàng gia là cách giảm thâm hụt nhanh nhất."],
+  ["gi:v","Lái buôn Kim","Thuyền rồng và cung Quỳnh Lâm dát vàng của hôn quân: bán đấu giá hay giữ lại đãi sứ thần?","Bán đấu giá cho phú hộ",[60,3,0,3],"Giữ lại đãi sứ thần",[-10,0,3,0],"Bán tài sản nhàn rỗi để lấy vốn làm việc có ích hơn."],
+  ["tu:c","Đại tướng Trần","Biên ải thiếu quân lương, xin 40 tỷ để luyện binh giữ nước.","Cấp lương, luyện binh",[-40,0,14,0],"Bảo tướng tự túc",[0,-3,-12,0],"Quốc phòng tốn kém, nhưng giữ được nước thì mới có kinh tế."],
+  ["tu:n","Đô đốc thủy quân","Giặc cướp sông Hồng quấy thuyền buôn. Dẹp bằng gươm hay chiêu an?","Xuất quân dẹp giặc",[-25,4,12,4],"Chiêu an, cho làm thủy quân",[-12,0,8,2],"Chiêu an rẻ hơn đánh nhau, nhưng người hoàn lương cần có việc làm."],
+  ["qu:n","Quan Công bộ","Mùa mưa sắp tới, đê sông Hồng sắp vỡ! Xin 60 tỷ đắp đê kiên cố.","Chi 60 tỷ đắp đê kiên cố",[-60,6,6,14],"Chỉ chèn bao đất tạm",[-15,0,-8,-6],"Phòng thiên tai tuy tốn kém, nhưng rẻ hơn nhiều so với cứu hậu quả."],
+  ["qu:t","Quan Thương cảng","Thuyền buôn nước ngoài đậu đầy Vân Đồn, xin mở cảng cho giao thương!","Mở cảng giao thương",[25,3,-5,10],"Đóng cửa biển cho yên",[0,-2,6,-8],"Thương mại quốc tế mang lại thuế và nghề mới, nhưng cần quản lý biên cương."],
+  ["qu:c","Quan Hộ bộ","Kho cạn rồi! Có kẻ mách: cứ in thêm tiền đồng phát lương, tiền nhiều thì dân giàu!","In thêm tiền đồng",[80,-6,0,-12],"Vay các phú hộ",[45,-2,-4,2],"In tiền mà không thêm hàng hóa gây lạm phát: tiền nhiều, mua chẳng được bao nhiêu."],
+  ["dn:l","Nông dân Bình","Địa chủ Hộ ép dân nộp tô gấp ba, còn bắt nộp cả gà! Bệ hạ phân xử!","Bắt địa chủ giảm tô",[0,12,-6,4],"Mặc kệ, ông nộp thuế nhiều",[25,-12,4,-4],"Địa tô quá cao làm nông dân nghèo đi, giảm sức mua và năng suất."],
+  ["dn:d","Bà bán hàng","Tết đến nơi mà dân không dám sắm sửa, chợ đìu hiu. Phát lì xì quốc gia chăng?","Phát lì xì toàn dân",[-45,12,2,12],"Giữ tiền, dân tự lo",[5,-6,0,-8],"Kích cầu: dân có tiền chi tiêu thì thị trường quay vòng, nhưng ngân sách phải bù."],
+  ["lo:n","Lão nông Tư","Hạn hán kéo dài, lúa chết khô ngoài đồng! Dân cầu trời mãi chẳng thấy mưa.","Đào kênh dẫn nước vào ruộng",[-35,6,2,12],"Lập đàn cầu mưa",[-8,-4,0,-8],"Thủy lợi là nền tảng của nông nghiệp lúa nước Việt Nam."],
+  ["lo:l","Lão nông Tư","Mất mùa, dân đói rạc. Kho thóc triều đình còn đầy: phát chẩn hay bán giá cao?","Mở kho phát chẩn",[-20,14,6,2],"Bán thóc giá cao",[40,-14,-8,-4],"Dự trữ lương thực là “van an toàn” của quốc gia khi thiên tai."],
+  ["su:c","Sứ giả phương Bắc","Thiên triều đòi cống nạp 50 tỷ, kèm lời dọa mang quân thân chinh!","Cống nạp giữ hòa hiếu",[-50,-4,10,0],"Từ chối khéo, mở yến tiệc",[-12,4,-6,0],"Cha ông ta thường mềm dẻo về ngoại giao nhưng cứng rắn về đất đai."],
+  ["su:t","Sứ nước láng giềng","Chúng tôi muốn đổi muối lấy lụa với Đại Việt, nhưng xin miễn thuế nhập khẩu.","Ký giao ước miễn thuế",[-5,2,4,6],"Thu thuế như thường",[20,-2,-3,-2],"Miễn thuế thu hút thương nhân nhưng ngân sách bớt nguồn thu."],
+  ["lo:s","Thầy đồ Khải","Trẻ nhà quê chưa biết cái chữ. Xin lập trường làng, thầy dạy chỉ lấy gạo.","Xây trường làng",[-30,8,6,8],"Để dân tự học",[0,-4,-2,-6],"Giáo dục là đầu tư dài hạn: dân trí cao thì năng suất cao."],
+  ["qu:s","Quan Thanh tra","Phát hiện quan huyện bớt xén tiền thuế, ăn bớt cả gạo cứu đói!","Cách chức, tịch biên nhà",[30,8,6,0],"Răn đe rồi cho làm lại",[0,-4,-6,0],"Chống tham nhũng cần xử đúng người đúng tội để giữ kỷ cương."],
+  ["dn:l","Dân chợ","Giá gạo tăng vọt vì lái buôn trữ lúa đầu cơ, dân kêu trời!","Mở kho bán gạo bình ổn",[-30,10,4,4],"Mặc thị trường tự lo",[0,-10,-6,-2],"Đầu cơ tích trữ làm giá tăng; nhà nước bán hàng bình ổn để hạ nhiệt."],
+  ["dn:n","Trưởng làng","Hai làng tranh mương nước, đánh nhau toác đầu! Xin vua phân xử.","Chia nước luân phiên",[-5,4,8,2],"Phạt cả hai làng",[10,-8,4,-2],"Tài nguyên dùng chung cần quy tắc rõ ràng, kẻo thành cuộc tranh giành."],
+  ["dn:v","Thợ rèn Cường","Thần đúc được lưỡi cuốc sắt tốt, năng suất gấp đôi cuốc gỗ! Xin lập xưởng.","Lập xưởng nông cụ",[-35,4,2,14],"Dùng cuốc gỗ như cũ",[0,-2,0,-6],"Công cụ tốt tăng năng suất lao động, nền tảng để làm giàu."],
+  ["dn:s","Làng dệt lụa","Làng dệt xin vay vốn nhẹ lãi mua khung cửi mới, hứa trả sau vụ tằm.","Cho vay vốn lãi nhẹ",[-20,6,2,10],"Từ chối, quỹ đã cạn",[5,-5,0,-5],"Tín dụng nhỏ giúp dân mở rộng sản xuất, rồi trả vốn lại."],
+  ["lo:c","Thầy thuốc Hải","Dịch bệnh lan khắp làng! Xin lập y quán phát thuốc cho dân.","Lập y quán, phát thuốc",[-30,10,6,4],"Cầm cúng, cấm ra đường",[-5,-8,-2,-8],"Y tế công giúp dân khỏe, dân khỏe thì làm việc, làm việc thì nước giàu."],
+  ["qu:v","Quan Sơn lâm","Miền núi tìm thấy mỏ đồng! Triều đình tự khai hay cho thuê?","Triều đình tự khai thác",[-30,2,6,10],"Cho nhà đầu tư thuê mỏ",[30,-2,-2,4],"Tự làm hay cho thuê: vốn càng nhiều thì rủi ro càng lớn, lợi ích cũng vậy."],
+  ["qu:d","Quan Lễ bộ","Lễ Nam Giao cầu quốc thái dân an năm nay xin chi 40 tỷ cho thật hoành tráng!","Tổ chức hoành tráng",[-40,8,4,0],"Làm giản dị, tế nhỏ",[-5,-2,0,0],"Nghi lễ củng cố niềm tin và truyền thống, nhưng phải cân đối ngân sách."],
+  ["dn:c","Dân nghèo","Đoàn dân nghèo kéo lên kinh xin việc, ngồi đầy cổng thành!","Mở công trình, trả công",[-30,8,8,6],"Đuổi về quê",[0,-12,-8,-3],"Chi tiêu công vào công trình vừa tạo việc làm vừa xây hạ tầng."],
+  ["gi:c","Lái buôn muối","Ông xin độc quyền buôn muối, biếu bệ hạ 30 tỷ bạc trắng!","Nhận bạc, cho độc quyền",[30,-10,0,-8],"Từ chối, muối buôn tự do",[0,8,2,6],"Độc quyền thường làm giá tăng và dân thiệt vì thiếu cạnh tranh."],
+  ["qu:l","Quan Nông chính","Dân các làng xin miễn thuế một vụ vì thu hoạch kém.","Miễn thuế một vụ",[-20,12,0,4],"Vẫn thu như cũ",[20,-10,-4,-4],"Giảm thuế đúng lúc nuôi nguồn thu về sau; thu quá nặng là “vắt chanh bỏ vỏ”."],
+  ["dn:v","Thợ gốm Bát Tràng","Gốm Bát Tràng đẹp nức tiếng! Cho mở lò gốm xuất khẩu qua cảng nhé?","Mở lò gốm xuất khẩu",[-30,2,0,12],"Giữ cho nhà dùng thôi",[5,0,0,-4],"Hàng thủ công xuất khẩu mang ngoại tệ về và tạo việc làm cả làng."],
+  ["tu:c","Thống lĩnh cấm quân","Cấm quân đòi tăng lương, không thì kéo cờ biểu tình trước điện!","Tăng lương cấm quân",[-25,0,12,0],"Hứa suông, sẽ tăng sau",[0,-2,-12,0],"Hứa suông làm mất uy tín; lương hợp lý giữ vững quân tâm."],
+  ["qu:l","Quan Công chính","Đường quan lộ gập ghềnh, xe hàng lật như lá rụng. Xin tu sửa!","Tu sửa đường quan lộ",[-35,4,2,10],"Dân tự lo lấy",[0,-4,-2,-4],"Hạ tầng giao thông giúp hàng hóa lưu thông, giảm giá thành."]
+];
+
+/* ---- Bộ 12 tình huống "Hậu kỳ Đỉnh cao" (Ngày 31 -> 100) ---- */
+const O_LATE = [
+  ["bl:v","Đại thương nhân Bảo Long (Tin)","Bệ hạ! Từ xe nước mía năm xưa, thần nay đã thành Đại thương nhân kinh thành! Xin hiến siêu kế: lập ‘Thương Hội Đại Việt’, gom vốn dân buôn mở tuyến hàng hải vươn ra biển lớn!","Cấp phép lập Thương Hội biển lớn",[-45,8,4,16],"Giữ quy mô buôn bán nội địa",[15,-4,2,-6],"Huy động vốn tư nhân thành tập đoàn thương mại lớn tạo bước nhảy vọt về ngoại thương."],
+  ["bl:c","Đại thương nhân Bảo Long (Tin)","Muôn tâu, hàng hóa Đại Việt nay tràn ngập, nhưng mỗi vùng dùng một loại cân đo khác nhau! Thần xin tài trợ đúc chuẩn ‘Cân - Thước Hoàng Gia’ thống nhất toàn quốc!","Ban hành chuẩn đo lường toàn quốc",[-25,10,6,12],"Để các địa phương tự quy ước",[0,-5,-4,-5],"Thống nhất đo lường và tiền tệ làm giảm chi phí giao dịch, bùng nổ thương mại nội địa."],
+  ["su:s","Đặc sứ Liên Minh Phương Tây","Hạm đội viễn dương của chúng tôi cập cảng Vân Đồn, đề nghị ký Hiệp ước Thông thương & Trao đổi kỹ thuật đóng tàu, đổi lại họ xin lập thương điếm.","Ký Hiệp ước giao thương có kiểm soát",[35,4,-6,14],"Từ chối, đóng cửa phòng thủ",[0,2,8,-10],"Mở cửa tiếp thu công nghệ giúp tăng tốc kinh tế nhưng đòi hỏi năng lực quản trị an ninh vững vàng."],
+  ["qu:n","Khâm sai Cứu trợ","Đại hồng thủy trăm năm có một nhấn chìm 5 châu phủ! Đê điều nhiều nơi uy hiếp, hàng vạn dân đang màn trời chiếu đất!","Dốc kho cứu trợ & xây đê phân lũ",[-75,16,8,6],"Chỉ cứu trợ vùng trọng điểm",[-25,-12,-10,-10],"Ứng phó thảm họa quy mô lớn đòi hỏi dự trữ ngân khố dồi dào và quyết đoán kịp thời."],
+  ["gi:t","Hội thương nhân Biên ải","Khủng hoảng thương mại xuyên biên giới! Nước láng giềng đột ngột đánh thuế gấp 3 lần tơ lụa và gốm sứ Đại Việt!","Trợ giá xuất khẩu & tìm thị trường mới",[-50,6,2,10],"Đánh thuế trả đũa hàng hóa của họ",[20,-4,-6,-12],"Chiến tranh thương mại làm cả hai bên thiệt hại; đa dạng hóa thị trường là giải pháp bền vững."],
+  ["tu:s","Đô nguyên soái","Quân đội sau nhiều năm thái bình trở nên đông đảo và kiêu ngạo, nhiều tướng trẻ xin mở chiến dịch biên viễn để lập công!","Chuyển quân sang khẩn hoang, làm thủy lợi",[-20,6,-10,12],"Mở cuộc tập trận lớn phô trương thanh thế",[-45,-4,10,-4],"Chuyển hóa lực lượng quân sự thời bình vào xây dựng hạ tầng giúp giảm áp lực kiêu binh và tăng sản xuất."],
+  ["qu:c","Thượng thư Bộ Hộ","Kinh tế phát triển nóng, giá đất kinh thành tăng phi mã, giới phú hộ bỏ sản xuất để đổ xô đi buôn đất!","Đánh thuế nặng đất bỏ hoang, hướng vốn vào xưởng",[-15,8,4,10],"Kệ thị trường tự điều tiết, thu thuế chuyển nhượng",[45,-10,-4,-12],"Bong bóng tài sản hút cạn vốn khỏi sản xuất thực; thuế điều tiết giúp nắn dòng vốn trở lại."],
+  ["lo:s","Tế tửu Quốc Tử Giám","Học trò cả nước đổ về kinh thi cử quá đông, trong khi thợ thủ công lành nghề lại thiếu trầm trọng!","Mở thêm trường Bách Nghệ dạy nghề kỹ thuật",[-35,8,4,14],"Giữ nguyên lối học từ chương cũ",[0,-3,2,-6],"Cân bằng giữa hàn lâm và đào tạo nghề kỹ thuật giúp nền kinh tế tránh tình trạng 'thừa thầy thiếu thợ'."],
+  ["su:v","Sứ thần Vương quốc Champa","Chúng tôi muốn vay Đại Việt 60 tỷ bạc trắng để khôi phục cảng biển, cam kết trả lãi bằng trầm hương và đặc sản quý.","Cho vay kèm điều khoản ưu đãi thương mại",[-60,4,6,14],"Từ chối, giữ tiền trong quốc khố",[0,-2,-2,0],"Tín dụng ngoại giao giúp mở rộng tầm ảnh hưởng khu vực và tạo nguồn cung hàng hóa ổn định."],
+  ["dn:c","Đại diện Phường hội","Hàng hóa làm ra quá nhiều, kho bãi chật cứng, giá rớt thê thảm khiến nhiều xưởng thủ công sắp phá sản!","Mở hội chợ quốc tế & giảm thuế tiêu dùng",[-40,10,2,-10],"Mua lại hàng tồn kho làm dự trữ chiến lược",[-55,6,4,-8],"Khi khủng hoảng thừa xảy ra, nhà nước cần kích cầu tiêu dùng hoặc điều tiết giảm cung để tránh sụp đổ giá."],
+  ["qu:v","Đô sát viện Ngự sử","Nhiều hoàng thân quốc thích nhân lúc thái bình lập trang trại khổng lồ, chiếm ruộng công của dân nghèo!","Thu hồi ruộng công chia lại cho nông dân",[0,15,-8,8],"Nhắm mắt làm ngơ giữ hòa khí hoàng tộc",[20,-15,6,-6],"Tập trung ruộng đất quá mức làm mất ổn định xã hội; cải cách điền địa khôi phục động lực sản xuất."],
+  ["tu:n","Thủy sư Đô đốc","Hải tặc quốc tế liên kết quấy phá tuyến buôn trên biển Đông, đòi tiền bảo kê các thuyền buôn Đại Việt!","Đóng chiến thuyền lớn tuần tra biển",[-55,6,14,8],"Nộp tiền bảo kê cho êm chuyện",[-30,-10,-12,-4],"Bảo vệ chủ quyền và tuyến hàng hải là điều kiện sống còn của một quốc gia giao thương."]
+];
+
+const RS=[
+  "Vỡ nợ quốc gia! Ngân khố sạch bách, đến quạt lông ngỗng của bệ hạ cũng phải đem cầm. Triều đình giải tán, quan lại đi bán trà đá.",
+  "Dân nổi dậy! Lòng dân cạn khô, dân kéo cờ rách đến hoàng thành và mời bệ hạ xuống ngai… bằng xe bò.",
+  "Dân quá sùng bái! Cả kinh thành kéo vào cung xin chụp chung với vua, ngai vàng bị đè sập, nghẹt thở vì quá nổi tiếng.",
+  "Bị gian thần ám sát trong đêm! Thích khách chui ra từ… gầm giường ngự, bảo vệ đang mải ngủ gật.",
+  "Binh biến! Tướng sĩ nhàn rỗi sinh kiêu, kéo quân vào cung đòi ngồi thử ngai vàng.",
+  "Nạn đói toàn quốc! Kho thóc rỗng, đến chuột trong cung cũng xin đi xứ khác kiếm ăn.",
+  "Khủng hoảng thừa hàng hóa! Lúa gạo chất đầy chợ, giá rẻ như bèo, nông dân đem gạo ra… đốt lò sưởi."
+];
+
+/* ---- Tính hệ số độ khó theo thời gian (+15% mỗi 15 ngày) ---- */
+function getScale(){
+  if(phase==='coup') return 1;
+  const step = Math.floor((day - 1) / 15);
+  return 1 + step * 0.15;
+}
+
+/* ---- Cập nhật giao diện thanh chỉ số & cảnh báo nguy hiểm (<10 hoặc >90) ---- */
+const hud=()=>{
+  const sc = getScale();
+  const pct = Math.round((sc - 1) * 100);
+  const badge = $('#diffBadge');
+  if(phase==='reign' && pct > 0){
+    badge.textContent = `Độ khó +${pct}%`;
+    badge.className = 'hd-badge on';
+  } else {
+    badge.className = 'hd-badge';
+  }
+
+  v.forEach((x,i)=>{
+    // Ngân khố quy đổi tỷ lệ 0-100 dựa trên mốc chuẩn 1000 tỷ để kiểm tra ngưỡng nguy hiểm <10 hoặc >90
+    const norm = i===0 ? Math.max(0, Math.min(100, x/10)) : Math.max(0, Math.min(100, x));
+    const dispVal = i===0 ? Math.round(x)+' Tỷ' : Math.round(norm);
+    $('#v'+i).textContent = dispVal;
+
+    // Thanh chỉ số tụt dưới 10 hoặc vượt quá 90 đổi màu đỏ cảnh báo
+    const isDanger = (norm < 10 || norm > 90);
+    $('#b'+i).style.cssText = `width:${norm}%;background:${isDanger ? 'var(--danger)' : 'var(--gold)'}`;
+    $('#k'+i).className = isDanger ? 'k warn' : 'k';
+  });
+
+  if(phase==='coup'){
+    $('#dy').textContent = `Đoạt Ngôi - Bước ${coupIdx+1} / 5`;
+    $('#pf').style.width = (coupIdx / 5 * 100) + '%';
+  } else {
+    $('#dy').textContent = `Ngày ${day} / ${targetDay}`;
+    $('#pf').style.width = ((day - 1) / targetDay * 100) + '%';
+  }
+};
+
+/* ---- Hiển thị dấu chấm tròn nhỏ cảnh báo khi chạm giữ / di chuột vào nút Trái/Phải ---- */
+const hint=i=>{
+  document.querySelectorAll('.dt').forEach((d,j)=>{
+    if(i<0 || !cd){
+      d.className='dt';
+      return;
+    }
+    let delta = 0;
+    if(phase==='coup'){
+      const res = cd[i?6:4];
+      delta = res && res.bonus ? res.bonus[j] : 0;
+    } else {
+      delta = cd[i?6:4][j];
+    }
+    if(delta !== 0){
+      const big = Math.abs(delta) >= (j ? 10 : 35);
+      d.className = 'dt' + (big ? ' l' : ' m');
+    } else {
+      d.className = 'dt';
+    }
+  });
+};
+
+/* ---- Bắt đầu Màn 1: Hành Trình Đoạt Ngôi (5 bước) ---- */
+function startCoup(){
+  phase = 'coup';
+  coupIdx = 0;
+  coupBonus = [0, 0, 0, 0];
+  v = [500, 45, 50, 40];
+  $('#in').className = 'ov';
+  $('#end').className = 'ov';
+  showCoupStep();
+}
+
+function showCoupStep(){
+  cd = COUP_STEPS[coupIdx];
+  hud();
+  $('#who').textContent = `Đoạt Ngôi (${coupIdx+1}/5) · ${cd[1]}`;
+  $('#art').innerHTML = COUP_SVGS[cd[0]];
+  $('#tx').textContent = cd[2];
+  $('#tipTitle').textContent = '🧭 Mưu Lược Đoạt Ngôi';
+  $('#tp').textContent = cd[7];
+  $('#bl').innerHTML = '<small>◀ TRÁI</small>' + cd[3];
+  $('#br').innerHTML = '<small>PHẢI ▶</small>' + cd[5];
+
+  card.className = '';
+  card.style.transition = 'none';
+  void card.offsetWidth;
+  card.style.transition = '';
+  card.className = 'fi';
+  sfx('flip');
+  busy = 0;
+}
+
+function failCoup(reason){
+  sfx('bad');
+  $('#end').innerHTML = `
+    <div class="pn bia">
+      <div style="font-size:34px">🗡️</div>
+      <h2>ĐOẠT NGÔI THẤT BẠI!</h2>
+      <p><b>Thất bại tại Bước ${coupIdx+1}/5</b></p>
+      <p>${reason}</p>
+      <button class="go" onclick="startCoup()">🔄 Thử lại màn Đoạt Ngôi</button>
+    </div>
+  `;
+  $('#end').className = 'ov on';
+}
+
+/* ---- Chuyển sang Giai đoạn Trị Vì (Ngày 1) ---- */
+function startReign(){
+  phase = 'reign';
+  targetDay = 30;
+  v = [
+    500 + coupBonus[0],
+    Math.max(15, Math.min(85, 45 + coupBonus[1])),
+    Math.max(15, Math.min(85, 50 + coupBonus[2])),
+    Math.max(15, Math.min(85, 40 + coupBonus[3]))
+  ];
+  day = 1;
+  mk = [];
+  bl = sh(B.slice());
+  dk = sh(O.slice());
+  dkLate = sh(O_LATE.slice());
+  nb = 1 + R(3);
+  $('#in').className = 'ov';
+  $('#end').className = 'ov';
+  $('#tipTitle').textContent = '💡 Góc Kinh Tế & Lịch Sử';
+  draw();
+}
+
+function draw(){
+  if(day > 30){
+    // Giai đoạn Hậu kỳ Đỉnh cao (Ngày 31 -> 100): Trộn lẫn 12 tình huống mới với tình huống cũ
+    if(dkLate.length && R(10) < 6){
+      cd = dkLate.pop();
+    } else {
+      if(!dk.length) dk = sh(O.slice());
+      if(!dkLate.length && R(3)===0) dkLate = sh(O_LATE.slice());
+      cd = dk.pop();
+    }
+  } else {
+    if(bl.length && day >= nb){
+      cd = bl.pop();
+      nb = day + 7 + R(4);
+    } else {
+      if(!dk.length) dk = sh(O.slice());
+      cd = dk.pop();
+    }
+  }
+  show();
+}
+
+function show(){
+  hud();
+  $('#who').textContent = cd[1];
+  $('#art').innerHTML = art(cd[0]);
+  $('#tx').textContent = cd[2];
+  $('#tipTitle').textContent = '💡 Góc Kinh Tế & Lịch Sử';
+  $('#tp').textContent = cd[7];
+  $('#bl').innerHTML = '<small>◀ TRÁI</small>' + cd[3];
+  $('#br').innerHTML = '<small>PHẢI ▶</small>' + cd[5];
+
+  card.className = '';
+  card.style.transition = 'none';
+  void card.offsetWidth;
+  card.style.transition = '';
+  card.className = 'fi';
+  sfx('flip');
+  busy = 0;
+}
+
+/* ---- Xử lý lựa chọn Trái (0) / Phải (1) ---- */
+function pick(i){
+  if(busy || !cd) return;
+  busy = 1;
+  hint(-1);
+
+  if(phase === 'coup'){
+    const res = cd[i ? 6 : 4];
+    sfx(res.ok ? 'coin' : 'bad');
+    card.className = i ? 'oR' : 'oL';
+    setTimeout(()=>{
+      if(!res.ok){
+        return failCoup(res.failReason);
+      }
+      res.bonus.forEach((b, j)=>{
+        coupBonus[j] += b;
+        v[j] += b;
+      });
+      coupIdx++;
+      if(coupIdx >= COUP_STEPS.length){
+        startReign();
+      } else {
+        showCoupStep();
+      }
+    }, 320);
+    return;
+  }
+
+  // Giai đoạn trị vì
+  const rawE = cd[i ? 6 : 4];
+  const sc = getScale();
+  const e = rawE.map(val => val === 0 ? 0 : Math.round(val * sc));
+
+  sfx(e[0] > 0 ? 'coin' : 'tap');
+  card.className = i ? 'oR' : 'oL';
+
+  setTimeout(()=>{
+    e.forEach((x, j) => v[j] += x);
+    mk.push({
+      t: cd[i ? 5 : 3],
+      d: day,
+      w: e.slice(1).reduce((a, b) => a + Math.abs(b), Math.abs(e[0]) / 4)
+    });
+    v[0] += Math.round(v[3] / 5);
+
+    const r = v[0]<=0 ? 0 :
+              v[1]<=0 ? 1 :
+              v[1]>=100 ? 2 :
+              v[2]<=0 ? 3 :
+              v[2]>=100 ? 4 :
+              v[3]<=0 ? 5 :
+              v[3]>=100 ? 6 : -1;
+
+    if(r >= 0){
+      hud();
+      return lose(r);
+    }
+
+    // Lực đàn hồi nhẹ giữ nhịp cân bằng
+    [1,2,3].forEach(j=>{
+      if(v[j] > 88) v[j]--;
+      if(v[j] < 12) v[j]++;
+    });
+
+    if(day === 30 && targetDay === 30){
+      hud();
+      return win30();
+    }
+    if(day >= 100){
+      hud();
+      return win100();
+    }
+
+    day++;
+    draw();
+  }, 320);
+}
+
+function lose(r){
+  sfx('bad');
+  $('#end').innerHTML = `
+    <div class="pn bia">
+      <div style="font-size:34px">⚰️</div>
+      <h2>BIA SỬ KÝ CHÂM BIẾM</h2>
+      <p><b>Trị vì được ${day} ngày</b> (mục tiêu ${targetDay} ngày)</p>
+      <p>${RS[r]}</p>
+      <button class="go" onclick="startCoup()">⚔️ Xuyên không lần nữa</button>
+    </div>
+  `;
+  $('#end').className = 'ov on';
+}
+
+/* ---- Mốc thắng Ngày 30 + Lựa chọn tiếp tục đến Ngày 100 ---- */
+function win30(){
+  sfx('win');
+  fw();
+  $('#pf').style.width = '100%';
+  const c = v.map(x => Math.max(0, Math.min(100, x))),
+        d = (Math.abs(c[1]-60) + Math.abs(c[2]-60) + Math.abs(c[3]-60)) / 3,
+        sc = Math.round(Math.min(v[0]/10, 100)*.3 + Math.max(0, 100 - d*2)*.7),
+        T = sc>=80 ? 'Thánh Minh Hoàng Đế' :
+            sc>=65 ? 'Trung Hưng Minh Quân' :
+            sc>=50 ? 'Hiền Vương Giữ Thành' : 'Vua Cầm Cự Lê Lết',
+        m = mk.slice().sort((a,b)=>b.w-a.w).slice(0,4).sort((a,b)=>a.d-b.d);
+
+  const L = [
+    ['💰 Ngân khố', Math.round(v[0]) + ' Tỷ VNĐ (khởi đầu ' + (500 + coupBonus[0]) + ')'],
+    ['❤️ Lòng dân', Math.round(c[1]) + '/100'],
+    ['🛡️ An ninh & Ổn định', Math.round(c[2]) + '/100'],
+    ['🌾 Kinh tế & Sản xuất', Math.round(c[3]) + '/100']
+  ];
+
+  $('#end').innerHTML = `
+    <div class="pn">
+      <h2>📜 CHIẾU CHỈ VINH QUANG TRIỀU ĐẠI</h2>
+      <p style="text-align:center">Trẫm đã giữ vững giang sơn trọn 30 ngày!</p>
+      <div class="ti">👑 ${T}<small>Điểm triều đại: ${sc}/100</small></div>
+      <ul class="ls">${L.map(x=>`<li>${x[0]}<b>${x[1]}</b></li>`).join('')}</ul>
+      <h3>Dấu ấn nổi bật của nhà vua</h3>
+      <ul class="ls">${m.map(x=>`<li class="mk">🔸 Ngày ${x.d}: ${x.t}</li>`).join('')}</ul>
+
+      <div class="challenge-box">
+        <p>👑 Bạn có muốn tiếp tục thử thách trị vì ổn định đến Ngày 100 không?</p>
+        <button class="go gold-btn" style="margin-top:4px" onclick="continueTo100()">🔥 Tiếp tục chinh phục Ngày 100</button>
+      </div>
+
+      <button class="go" onclick="startCoup()">Chơi lại từ đầu</button>
+      <p class="ft-red">❤️ Cảm ơn bạn đã trải nghiệm game · Tác giả: Nguyễn Danh Thăng ❤️</p>
+    </div>
+  `;
+  $('#end').className = 'ov on';
+}
+
+function continueTo100(){
+  sfx('coin');
+  targetDay = 100;
+  day = 31;
+  $('#end').className = 'ov';
+  draw();
+}
+
+/* ---- Đại Chiếu Vinh Quang Bất Tử (Hoàn thành Ngày 100) ---- */
+function win100(){
+  sfx('win');
+  fw();
+  $('#pf').style.width = '100%';
+  const c = v.map(x => Math.max(0, Math.min(100, x))),
+        d = (Math.abs(c[1]-60) + Math.abs(c[2]-60) + Math.abs(c[3]-60)) / 3,
+        sc = Math.min(100, Math.round(Math.min(v[0]/10, 100)*.3 + Math.max(0, 100 - d*2)*.7 + 10)),
+        m = mk.slice().sort((a,b)=>b.w-a.w).slice(0,5).sort((a,b)=>a.d-b.d);
+
+  const L = [
+    ['💰 Ngân khố Đại Việt', Math.round(v[0]) + ' Tỷ VNĐ'],
+    ['❤️ Lòng dân muôn thuở', Math.round(c[1]) + '/100'],
+    ['🛡️ Quốc phòng vững bền', Math.round(c[2]) + '/100'],
+    ['🌾 Kinh tế hưng thịnh', Math.round(c[3]) + '/100']
+  ];
+
+  $('#end').innerHTML = `
+    <div class="pn" style="border-color:#d97706;box-shadow:0 0 0 4px #dc2626,0 10px 30px rgba(0,0,0,.5)">
+      <div style="font-size:36px">🐉👑🐉</div>
+      <h2>ĐẠI CHIẾU VINH QUANG BẤT TỬ</h2>
+      <p style="text-align:center;font-weight:700">Chúc mừng Bệ Hạ đã vượt qua mọi sóng gió, trị vì thái bình trọn vẹn 100 ngày!</p>
+      <div class="ti">🌟 THIÊN CỔ NHẤT ĐẾ ĐẠI VIỆT 🌟<small>Điểm trường tồn: ${sc}/100 · Tôn vinh bậc Đế Vương vĩ đại nhất lịch sử!</small></div>
+      <ul class="ls">${L.map(x=>`<li>${x[0]}<b>${x[1]}</b></li>`).join('')}</ul>
+      <h3>Sử sách lưu danh những quyết sách vàng</h3>
+      <ul class="ls">${m.map(x=>`<li class="mk">🏆 Ngày ${x.d}: ${x.t}</li>`).join('')}</ul>
+      <button class="go gold-btn" onclick="startCoup()">⚔️ Khởi tạo Triều Đại Mới</button>
+      <p class="ft-red">❤️ Cảm ơn bạn đã trải nghiệm game · Tác giả: Nguyễn Danh Thăng ❤️</p>
+    </div>
+  `;
+  $('#end').className = 'ov on';
+}
+
+/* ---- Hiệu ứng pháo hoa chúc mừng ---- */
+function fw(){
+  const c=$('#fx'),x=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+  let p=[],k=0;
+  const H=[0,45,50,350,30];
+  (function f(){
+    x.clearRect(0,0,c.width,c.height);
+    if(k++%26==0 && k<420){
+      const X=Math.random()*c.width, Y=Math.random()*c.height*.5+40, h=H[R(5)];
+      sfx('boom');
+      for(let i=0;i<46;i++){
+        const a=i/46*6.28, s=2+Math.random()*3;
+        p.push({x:X,y:Y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60,h});
+      }
+    }
+    p=p.filter(q=>q.l>0);
+    p.forEach(q=>{
+      q.x+=q.vx;q.y+=q.vy;q.vy+=.05;q.l--;
+      x.fillStyle=`hsla(${q.h},100%,60%,${q.l/60})`;
+      x.fillRect(q.x,q.y,3.5,3.5);
+    });
+    if(k<500) requestAnimationFrame(f);
+    else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+/* ---- Sự kiện nút bấm, chạm giữ gợi ý, vuốt thẻ & phím mũi tên ---- */
+[['#bl',0],['#br',1]].forEach(([s,i])=>{
+  const b=$(s);
+  b.onclick=()=>pick(i);
+  ['pointerenter','pointerdown','focus'].forEach(t=>b.addEventListener(t,()=>hint(i)));
+  ['pointerleave','pointerup','blur','pointercancel'].forEach(t=>b.addEventListener(t,()=>hint(-1)));
+});
+
+card.onpointerdown=e=>sx=e.clientX;
+card.onpointerup=e=>{
+  if(sx!=null && Math.abs(e.clientX-sx)>60) pick(e.clientX<sx?0:1);
+  sx=null;
+};
+onkeydown=e=>{
+  if(e.key=='ArrowLeft') pick(0);
+  if(e.key=='ArrowRight') pick(1);
+};
+</script>
+</body>
+</html>
