@@ -137,7 +137,7 @@ body{
   border-color:#fff2b2;box-shadow:0 4px 14px rgba(201,150,43,.45)
 }
 
-/* Khung luật sinh tồn nổi bật ở màn mở đầu */
+/* Khung luật giữ ghế nổi bật ở màn mở đầu */
 .survival-box{
   border:2.5px solid #dc2626;
   background:rgba(220,38,38,.09);
@@ -210,7 +210,7 @@ body{
 <body>
 <div id="app">
   <div class="hd">
-    <div><span>🏯 Thử thách giữ ngai vàng </span><span id="diffBadge" class="hd-badge">Độ khó +0%</span></div>
+    <div><span>🏯 Thử thách giữ ngai vàng Đại Việt 👑 </span><span id="diffBadge" class="hd-badge">Độ khó +0%</span></div>
     <button id="mu" aria-label="Bật/tắt tiếng">🔊</button>
   </div>
   <div class="pg">
@@ -235,7 +235,7 @@ body{
 <!-- Màn hình mở đầu -->
 <div id="in" class="ov on">
   <div class="pn">
-    <div style="font-size:34px">🏯</div>
+    <div style="font-size:34px">🐦‍🔥</div>
     <h1>Xuyên Không Làm Vua</h1>
     <p>Cuối triều đại suy tàn, hôn quân ăn chơi xa hoa khiến dân tình chết đói, khổ đau, ngân khố cạn kiệt.</p>
     <p>Giữa cảnh loạn lạc, bạn – người mang tư duy kinh tế hiện đại – bí mật tập hợp nghĩa sĩ, trải qua <b>5 bước Đoạt Ngôi</b> đầy mưu lược để lật đổ hôn quân và gánh vác giang sơn.</p>
@@ -513,9 +513,9 @@ const COUP_STEPS = [
   ],
   [
     4,
-    "Điện Thái Hòa năm 1361 - Đăng Quang Lên Ngôi",
+    "Năm 1361- Điện Thái Hoà - Đăng Quang Lên Ngôi Hoàng Đế",
     "Hôn quân đã bị phế truất, bá quan văn võ quỳ rạp tung hô vạn tuế! Bạn chính thức khoác lên mình hoàng bào, mở ra kỷ nguyên cải cách Đại Việt!",
-    "Ban chiếu xá thuế nhẹ, ổn định lòng dân",
+    "Ban chiếu xá thuế nhẹ,dẹp bớt ăn chơi, ổn định nước",
     { ok: true, bonus: [0, 5, 2, 2] },
     "Tịch thu tài sản tham quan làm vốn khởi nghiệp",
     { ok: true, bonus: [50, 2, 0, 2] },
@@ -554,22 +554,22 @@ const art=k=>{
 
 /* ---- Bộ thẻ Bảo Long (Tin) & Các tình huống gốc ---- */
 const B=[
-  ["bl:c","Bảo Long (Tin)","Muôn tâu, thần là Tin, bán nước mía ngoài chợ! Hoàng thành vắng như chùa Bà Đanh. Mở phố đi bộ quanh đây, khách đổ về, thần bán nước mía cho!","Mở phố đi bộ quanh hoàng thành",[-30,8,0,10],"Để hoàng thành yên tĩnh",[0,-5,3,-4],"Kích cầu: tiền nhà nước chi ra thành thu nhập của dân, rồi quay lại thành thuế."],
-  ["bl:l","Bảo Long (Tin)","Bệ hạ ơi, nông sản ế chất đống! Mở hội chợ “Gạo ngon cứu nông dân”, thần làm MC, bán cả vé vào cổng!","Mở hội chợ nông sản",[-25,6,0,12],"Để nông dân tự bán",[0,-4,0,-6],"Hội chợ nối người bán với người mua, giảm tồn kho, tăng thu nhập nông dân."],
-  ["bl:t","Bảo Long (Tin)","Thần có kế: tổ chức hội thao đua thuyền, đô vật, kéo co! Dân mải vui, giặc cỏ cũng quên đi quấy phá.","Tổ chức hội thao toàn dân",[-35,10,6,4],"Cấm hội hè, tiết kiệm",[5,-6,-4,0],"Sự kiện lớn kích thích chi tiêu, nhưng ngân sách phải gánh chi phí."],
+  ["bl:c","Bảo Long (Tin)","Muôn tâu, thần là Tin, bán nước mía ngoài chợ! Hoàng thành vắng như chùa Bà Đanh. Mở phố đi bộ quanh đây, khách đổ về, thần bán nước mía cho!","Mở phố đi bộ quanh hoàng thành",[-30,8,0,10],"Để hoàng thành yên tĩnh",[10,-5,3,-4],"Kích cầu: tiền nhà nước chi ra thành thu nhập của dân, rồi quay lại thành thuế."],
+  ["bl:l","Bảo Long (Tin)","Bệ hạ ơi, nông sản ế chất đống! Mở hội chợ “Gạo ngon cứu nông dân”, thần làm MC, bán cả vé vào cổng!","Mở hội chợ nông sản",[-25,6,0,12],"Để nông dân tự bán",[5,-4,0,-6],"Hội chợ nối người bán với người mua, giảm tồn kho, tăng thu nhập nông dân."],
+  ["bl:t","Bảo Long (Tin)","Thần có kế: tổ chức hội thao đua thuyền, đô vật, kéo co! Dân mải vui, giặc cỏ cũng quên đi quấy phá.","Tổ chức hội thao toàn dân",[-25,10,6,4],"Cấm hội hè, tiết kiệm",[10,-6,-4,0],"Sự kiện lớn kích thích chi tiêu, nhưng ngân sách phải gánh chi phí."],
   ["bl:d","Bảo Long (Tin)","Cho thần mở “Đêm đèn lồng Hoàng Thành” bán vé khách bốn phương, vua nằm không cũng thu thuế!","Mở đêm hội đèn lồng bán vé",[25,8,-4,6],"Giữ cung cấm yên tĩnh",[0,-3,5,0],"Du lịch là xuất khẩu tại chỗ: khách chi tiền ở nước ta, nhà nước thu thuế."],
-  ["bl:s","Bảo Long (Tin)","Kho thóc làng bên mục hết, thương lái ép giá dân! Xin lập chợ phiên đổi hàng giữa các làng, bỏ khâu trung gian.","Lập chợ phiên các làng",[-20,7,3,10],"Mặc thương lái",[10,-8,0,-6],"Chợ gần dân giảm chi phí vận chuyển và bớt tầng trung gian ép giá."]
+  ["bl:s","Bảo Long (Tin)","Kho thóc làng bên mục hết, thương lái ép giá dân! Xin lập chợ phiên đổi hàng giữa các làng, bỏ khâu trung gian.","Lập chợ phiên các làng",[-20,7,3,10],"Mặc thương lái",[20,-8,0,-6],"Chợ gần dân giảm chi phí vận chuyển và bớt tầng trung gian ép giá."]
 ];
 
 const O=[
-  ["qu:v","Thái giám Trần","Kho báu riêng của hôn quân vừa tìm thấy dưới đáy ao sen! Tham quan còn giấu vàng ở nhà. Thu hết chứ ạ?","Tịch thu kho vàng tham quan",[100,4,-8,0],"Tha, chỉ thu một nửa",[40,0,4,0],"Thu hồi tài sản bất chính vừa bổ sung ngân sách vừa răn đe tham nhũng."],
+  ["qu:v","Thái giám Trần","Kho báu riêng của hôn quân vừa tìm thấy dưới đáy ao sen! Tham quan còn giấu vàng ở nhà. Thu hết chứ ạ?","Tịch thu kho vàng tham quan",[150,4,-8,0],"Tha, chỉ thu một nửa",[50,0,4,0],"Thu hồi tài sản bất chính vừa bổ sung ngân sách vừa răn đe tham nhũng."],
   ["tu:c","Lão tướng cũ","Hôn quân đã đổ, ta còn 3.000 quân xin quy thuận. Bệ hạ nhận hay không?","Thu nhận làm tướng",[-10,-2,10,0],"Cách chức, giải ngũ",[10,4,-8,0],"Thu nạp người cũ giúp ổn định nhanh nhưng phải đề phòng phản trắc."],
   ["qu:d","Quan nội cung Khôi","Ba nghìn cung nữ của hôn quân vẫn đợi lệnh, mỗi ngày ăn hết cả gánh gạo ạ!","Cho về quê, cấp lộ phí",[10,6,0,4],"Giữ lại hầu hạ",[-20,-8,0,0],"Cắt chi tiêu xa xỉ của hoàng gia là cách giảm thâm hụt nhanh nhất."],
   ["gi:v","Lái buôn Thăng","Thuyền rồng và cung Quỳnh Lâm dát vàng của hôn quân: bán đấu giá hay giữ lại đãi sứ thần?","Bán đấu giá cho phú hộ",[60,3,0,3],"Giữ lại đãi sứ thần",[-10,0,3,0],"Bán tài sản nhàn rỗi để lấy vốn làm việc có ích hơn."],
   ["tu:c","Đại tướng Trần","Biên ải thiếu quân lương, xin 40 tỷ để luyện binh giữ nước.","Cấp lương, luyện binh",[-40,0,14,0],"Bảo tướng tự túc",[0,-3,-12,0],"Quốc phòng tốn kém, nhưng giữ được nước thì mới có kinh tế."],
-  ["tu:n","Đô đốc hạm đội","Giặc cướp sông Hồng quấy thuyền buôn. Dẹp bằng gươm hay chiêu an?","Xuất quân dẹp giặc",[-25,4,12,4],"Chiêu an, cho làm thủy quân",[-12,0,8,2],"Chiêu an rẻ hơn đánh nhau, nhưng người hoàn lương cần có việc làm."],
+  ["tu:n","Đô đốc hạm đội","Giặc cướp sông Hồng quấy thuyền buôn. Dẹp bằng gươm hay chiêu an?","Xuất quân dẹp giặc",[-35,4,12,4],"Chiêu an, cho làm thủy quân",[-12,0,8,2],"Chiêu an rẻ hơn đánh nhau, nhưng người hoàn lương cần có việc làm."],
   ["qu:n","Quan Công bộ","Mùa mưa sắp tới, đê sông Hồng sắp vỡ! Xin 60 tỷ đắp đê kiên cố.","Chi 60 tỷ đắp đê kiên cố",[-60,6,6,14],"Chỉ chèn bao đất tạm",[-15,0,-8,-6],"Phòng thiên tai tuy tốn kém, nhưng rẻ hơn nhiều so với cứu hậu quả."],
-  ["qu:t","Quan Thương cảng","Thuyền buôn nước ngoài đậu đầy Vân Đồn, xin mở cảng cho giao thương!","Mở cảng giao thương",[25,3,-5,10],"Đóng cửa biển cho yên",[0,-2,6,-8],"Thương mại quốc tế mang lại thuế và nghề mới, nhưng cần quản lý biên cương."],
+  ["qu:t","Quan Thương cảng Phát","Thuyền buôn nước ngoài đậu đầy Vân Đồn, xin mở cảng cho giao thương!","Mở cảng giao thương",[25,3,-5,10],"Đóng cửa biển cho yên",[0,-2,6,-8],"Thương mại quốc tế mang lại thuế và nghề mới, nhưng cần quản lý biên cương."],
   ["qu:c","Quan Hộ bộ","Kho cạn rồi! Có kẻ mách: cứ in thêm tiền đồng phát lương, tiền nhiều thì dân giàu!","In thêm tiền đồng",[80,-6,0,-12],"Vay các phú hộ",[45,-2,-4,2],"In tiền mà không thêm hàng hóa gây lạm phát: tiền nhiều, mua chẳng được bao nhiêu."],
   ["dn:l","Nông dân Bình","Địa chủ Hộ ép dân nộp tô gấp ba, còn bắt nộp cả gà! Bệ hạ phân xử!","Bắt địa chủ giảm tô",[0,12,-6,4],"Mặc kệ, ông nộp thuế nhiều",[25,-12,4,-4],"Địa tô quá cao làm nông dân nghèo đi, giảm sức mua và năng suất."],
   ["dn:d","Bà bán hàng rong ","Tết đến nơi mà dân không dám sắm sửa, chợ đìu hiu. Phát lì xì quốc gia chăng?","Phát lì xì toàn dân",[-45,12,2,12],"Giữ tiền, dân tự lo",[5,-6,0,-8],"Kích cầu: dân có tiền chi tiêu thì thị trường quay vòng, nhưng ngân sách phải bù."],
@@ -580,9 +580,9 @@ const O=[
   ["lo:s","Thầy đồ Khải","Trẻ nhà quê chưa biết cái chữ. Xin lập trường làng, thầy dạy chỉ lấy gạo.","Xây trường làng",[-30,8,6,8],"Để dân tự học",[0,-4,-2,-6],"Giáo dục là đầu tư dài hạn: dân trí cao thì năng suất cao."],
   ["qu:s","Quan Thanh tra","Phát hiện quan huyện bớt xén tiền thuế, ăn bớt cả gạo cứu đói!","Cách chức, tịch biên nhà",[30,8,6,0],"Răn đe rồi cho làm lại",[0,-4,-6,0],"Chống tham nhũng cần xử đúng người đúng tội để giữ kỷ cương."],
   ["dn:l","Dân chợ","Giá gạo tăng vọt vì lái buôn trữ lúa đầu cơ, dân kêu trời!","Mở kho bán gạo bình ổn",[-30,10,4,4],"Mặc thị trường tự lo",[0,-10,-6,-2],"Đầu cơ tích trữ làm giá tăng; nhà nước bán hàng bình ổn để hạ nhiệt."],
-  ["dn:n","Trưởng làng Minh","Hai làng tranh mương nước, đánh nhau toác đầu! Xin vua phân xử.","Chia nước luân phiên",[-5,4,8,2],"Phạt cả hai làng",[10,-8,4,-2],"Tài nguyên dùng chung cần quy tắc rõ ràng, kẻo thành cuộc tranh giành."],
+  ["dn:n","Trưởng làng Minh","Hai làng tranh mương nước, đánh nhau toác đầu! Xin vua phân xử.","Chia nước luân phiên",[-5,4,8,2],"Phạt cả hai làng",[15,-8,4,-2],"Tài nguyên dùng chung cần quy tắc rõ ràng, kẻo thành cuộc tranh giành."],
   ["dn:v","Thợ rèn Tuấn","Thần đúc được lưỡi cuốc sắt tốt, năng suất gấp đôi cuốc gỗ! Xin lập xưởng.","Lập xưởng nông cụ",[-35,4,2,14],"Dùng cuốc gỗ như cũ",[0,-2,0,-6],"Công cụ tốt tăng năng suất lao động, nền tảng để làm giàu."],
-  ["dn:s","Làng dệt lụa","Làng dệt xin vay vốn nhẹ lãi mua khung cửi mới, hứa trả sau vụ tằm.","Cho vay vốn lãi nhẹ",[-20,6,2,10],"Từ chối, quỹ đã cạn",[5,-5,0,-5],"Tín dụng nhỏ giúp dân mở rộng sản xuất, rồi trả vốn lại."],
+  ["dn:s","Làng dệt lụa","Làng dệt xin vay vốn nhẹ lãi mua khung cửi mới, hứa trả sau vụ tằm.","Cho vay vốn lãi nhẹ",[-20,6,2,10],"Từ chối, quỹ đã cạn",[15,-5,0,-5],"Tín dụng nhỏ giúp dân mở rộng sản xuất, rồi trả vốn lại."],
   ["lo:c","Thầy thuốc Long","Dịch bệnh lan khắp làng! Xin lập y quán phát thuốc cho dân.","Lập y quán, phát thuốc",[-30,10,6,4],"Cầm cúng, cấm ra đường",[-5,-8,-2,-8],"Y tế công giúp dân khỏe, dân khỏe thì làm việc, làm việc thì nước giàu."],
   ["qu:v","Quan Sơn lâm","Miền núi tìm thấy mỏ đồng! Triều đình tự khai hay cho thuê?","Triều đình tự khai thác",[-30,2,6,10],"Cho nhà đầu tư thuê mỏ",[30,-2,-2,4],"Tự làm hay cho thuê: vốn càng nhiều thì rủi ro càng lớn, lợi ích cũng vậy."],
   ["qu:d","Quan Lễ bộ","Lễ Nam Giao cầu quốc thái dân an năm nay xin chi 40 tỷ cho thật hoành tráng!","Tổ chức hoành tráng",[-40,8,4,0],"Làm giản dị, tế nhỏ",[-5,-2,0,0],"Nghi lễ củng cố niềm tin và truyền thống, nhưng phải cân đối ngân sách."],
@@ -604,7 +604,7 @@ const O_LATE = [
   ["tu:s","Đô nguyên soái","Quân đội sau nhiều năm thái bình trở nên đông đảo và kiêu ngạo, nhiều tướng trẻ xin mở chiến dịch biên viễn để lập công!","Chuyển quân sang khẩn hoang, làm thủy lợi",[-20,6,-10,12],"Mở cuộc tập trận lớn phô trương thanh thế",[-45,-4,10,-4],"Chuyển hóa lực lượng quân sự thời bình vào xây dựng hạ tầng giúp giảm áp lực kiêu binh và tăng sản xuất."],
   ["qu:c","Thượng thư Bộ Hộ","Kinh tế phát triển nóng, giá đất kinh thành tăng phi mã, giới phú hộ bỏ sản xuất để đổ xô đi buôn đất!","Đánh thuế nặng đất bỏ hoang, hướng vốn vào xưởng",[-15,8,4,10],"Kệ thị trường tự điều tiết, thu thuế chuyển nhượng",[45,-10,-4,-12],"Bong bóng tài sản hút cạn vốn khỏi sản xuất thực; thuế điều tiết giúp nắn dòng vốn trở lại."],
   ["lo:s","Tế tửu Quốc Tử Giám","Học trò cả nước đổ về kinh thi cử quá đông, trong khi thợ thủ công lành nghề lại thiếu trầm trọng!","Mở thêm trường Bách Nghệ dạy nghề kỹ thuật",[-35,8,4,14],"Giữ nguyên lối học từ chương cũ",[0,-3,2,-6],"Cân bằng giữa hàn lâm và đào tạo nghề kỹ thuật giúp nền kinh tế tránh tình trạng 'thừa thầy thiếu thợ'."],
-  ["su:v","Sứ thần Vương quốc Champa","Chúng tôi muốn vay Đại Việt 60 tỷ bạc trắng để khôi phục cảng biển, cam kết trả lãi bằng trầm hương và đặc sản quý.","Cho vay kèm điều khoản ưu đãi thương mại",[-60,4,6,14],"Từ chối, giữ tiền trong quốc khố",[0,-2,-2,0],"Tín dụng ngoại giao giúp mở rộng tầm ảnh hưởng khu vực và tạo nguồn cung hàng hóa ổn định."],
+  ["su:v","Sứ thần Vương quốc Champa","Chúng tôi muốn vay Đại Việt 80 tỷ bạc trắng để khôi phục cảng biển, cam kết trả lãi bằng trầm hương và đặc sản quý.","Cho vay kèm điều khoản ưu đãi thương mại",[-80,4,6,14],"Từ chối, giữ tiền trong quốc khố",[0,-2,-2,0],"Tín dụng ngoại giao giúp mở rộng tầm ảnh hưởng khu vực và tạo nguồn cung hàng hóa ổn định."],
   ["dn:c","Đại diện Phường hội","Hàng hóa làm ra quá nhiều, kho bãi chật cứng, giá rớt thê thảm khiến nhiều xưởng thủ công sắp phá sản!","Mở hội chợ quốc tế & giảm thuế tiêu dùng",[-40,10,2,-10],"Mua lại hàng tồn kho làm dự trữ chiến lược",[-55,6,4,-8],"Khi khủng hoảng thừa xảy ra, nhà nước cần kích cầu tiêu dùng hoặc điều tiết giảm cung để tránh sụp đổ giá."],
   ["qu:v","Đô sát viện Ngự sử","Nhiều hoàng thân quốc thích nhân lúc thái bình lập trang trại khổng lồ, chiếm ruộng công của dân nghèo!","Thu hồi ruộng công chia lại cho nông dân",[0,15,-8,8],"Nhắm mắt làm ngơ giữ hòa khí hoàng tộc",[20,-15,6,-6],"Tập trung ruộng đất quá mức làm mất ổn định xã hội; cải cách điền địa khôi phục động lực sản xuất."],
   ["tu:n","Thủy sư Đô đốc","Hải tặc quốc tế liên kết quấy phá tuyến buôn trên biển Đông, đòi tiền bảo kê các thuyền buôn Đại Việt!","Đóng chiến thuyền lớn tuần tra biển",[-55,6,14,8],"Nộp tiền bảo kê cho êm chuyện",[-30,-10,-12,-4],"Bảo vệ chủ quyền và tuyến hàng hải là điều kiện sống còn của một quốc gia giao thương."]
@@ -617,7 +617,7 @@ const RS=[
   "Bị gian thần ám sát trong đêm! Thích khách chui ra từ… gầm giường ngự, bảo vệ đang mải ngủ gật.",
   "Binh biến! Tướng sĩ nhàn rỗi sinh kiêu, kéo quân vào cung đòi ngồi thử ngai vàng.",
   "Nạn đói toàn quốc! Kho thóc rỗng, đến chuột trong cung cũng xin đi xứ khác kiếm ăn.",
-  "Khủng hoảng thừa hàng hóa! Lúa gạo chất đầy chợ, giá rẻ như bèo, nông dân đem gạo ra… đốt lò sưởi."
+  "Khủng hoảng thị trường , thừa hàng hóa! Lúa gạo chất đầy chợ, giá rẻ như bèo, nông dân đem gạo ra… đốt lò sưởi."
 ];
 
 /* ---- Tính hệ số độ khó theo thời gian (+15% mỗi 15 ngày) ---- */
