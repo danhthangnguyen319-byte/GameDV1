@@ -210,7 +210,7 @@ body{
 <body>
 <div id="app">
   <div class="hd">
-    <div><span>🏯 Xuyên Không Làm Vua</span><span id="diffBadge" class="hd-badge">Độ khó +0%</span></div>
+    <div><span>🏯 Thử thách giữ ngai vàng </span><span id="diffBadge" class="hd-badge">Độ khó +0%</span></div>
     <button id="mu" aria-label="Bật/tắt tiếng">🔊</button>
   </div>
   <div class="pg">
@@ -575,7 +575,7 @@ const O=[
   ["dn:d","Bà bán hàng rong ","Tết đến nơi mà dân không dám sắm sửa, chợ đìu hiu. Phát lì xì quốc gia chăng?","Phát lì xì toàn dân",[-45,12,2,12],"Giữ tiền, dân tự lo",[5,-6,0,-8],"Kích cầu: dân có tiền chi tiêu thì thị trường quay vòng, nhưng ngân sách phải bù."],
   ["lo:n","Lão nông Ngô Đồng","Hạn hán kéo dài, lúa chết khô ngoài đồng! Dân cầu trời mãi chẳng thấy mưa.","Đào kênh dẫn nước vào ruộng",[-35,6,2,12],"Lập đàn cầu mưa",[-8,-4,0,-8],"Thủy lợi là nền tảng của nông nghiệp lúa nước Việt Nam."],
   ["lo:l","Lão nông Tư","Mất mùa, dân đói rạc. Kho thóc triều đình còn đầy: phát chẩn hay bán giá cao?","Mở kho phát chẩn",[-20,14,6,2],"Bán thóc giá cao",[40,-14,-8,-4],"Dự trữ lương thực là “van an toàn” của quốc gia khi thiên tai."],
-  ["su:c","Sứ giả phương bắc ( TQ ) ","Thiên triều đòi cống nạp 50 tỷ, kèm lời dọa mang quân thân chinh!","Cống nạp giữ hòa hiếu",[-50,-4,10,0],"Từ chối khéo, mở yến tiệc",[-12,4,-6,0],"Cha ông ta thường mềm dẻo về ngoại giao nhưng cứng rắn về đất đai."],
+  ["su:c","Sứ giả phương bắc ( TQ ) ","Thiên triều đòi cống nạp 50 tỷ, kèm lời dọa mang quân thân chinh!","Cống nạp giữ hòa hiếu",[-75,-4,10,0],"Từ chối khéo, mở yến tiệc",[-12,4,-6,0],"Cha ông ta thường mềm dẻo về ngoại giao nhưng cứng rắn về đất đai."],
   ["su:t","Sứ nước láng giềng","Chúng tôi muốn đổi muối lấy lụa với Đại Việt, nhưng xin miễn thuế nhập khẩu.","Ký giao ước miễn thuế",[-5,2,4,6],"Thu thuế như thường",[20,-2,-3,-2],"Miễn thuế thu hút thương nhân nhưng ngân sách bớt nguồn thu."],
   ["lo:s","Thầy đồ Khải","Trẻ nhà quê chưa biết cái chữ. Xin lập trường làng, thầy dạy chỉ lấy gạo.","Xây trường làng",[-30,8,6,8],"Để dân tự học",[0,-4,-2,-6],"Giáo dục là đầu tư dài hạn: dân trí cao thì năng suất cao."],
   ["qu:s","Quan Thanh tra","Phát hiện quan huyện bớt xén tiền thuế, ăn bớt cả gạo cứu đói!","Cách chức, tịch biên nhà",[30,8,6,0],"Răn đe rồi cho làm lại",[0,-4,-6,0],"Chống tham nhũng cần xử đúng người đúng tội để giữ kỷ cương."],
@@ -733,7 +733,7 @@ function startReign(){
   phase = 'reign';
   targetDay = 30;
   v = [
-    500 + coupBonus[0],
+    350 + coupBonus[0],
     Math.max(15, Math.min(85, 45 + coupBonus[1])),
     Math.max(15, Math.min(85, 50 + coupBonus[2])),
     Math.max(15, Math.min(85, 40 + coupBonus[3]))
@@ -897,7 +897,7 @@ function win30(){
         m = mk.slice().sort((a,b)=>b.w-a.w).slice(0,4).sort((a,b)=>a.d-b.d);
 
   const L = [
-    ['💰 Ngân khố', Math.round(v[0]) + ' Tỷ VNĐ (khởi đầu ' + (500 + coupBonus[0]) + ')'],
+    ['💰 Ngân khố', Math.round(v[0]) + ' Tỷ VNĐ (khởi đầu ' + (350 + coupBonus[0]) + ')'],
     ['❤️ Lòng dân', Math.round(c[1]) + '/100'],
     ['🛡️ An ninh & Ổn định', Math.round(c[2]) + '/100'],
     ['🌾 Kinh tế & Sản xuất', Math.round(c[3]) + '/100']
@@ -918,7 +918,7 @@ function win30(){
       </div>
 
       <button class="go" onclick="startCoup()">Chơi lại từ đầu</button>
-      <p class="ft-red">❤️ Cảm ơn bạn đã trải nghiệm game · Tác giả: Nguyễn Danh Thăng ❤️</p>
+      <p class="ft-red">❤️ Cảm ơn bạn đã trải nghiệm game của Tác giả: Nguyễn D.Thăng ❤️</p>
     </div>
   `;
   $('#end').className = 'ov on';
